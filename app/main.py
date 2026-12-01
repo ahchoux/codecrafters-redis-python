@@ -8,12 +8,16 @@ def main():
     # Uncomment the code below to pass the first stage
     #
     server_socket = socket.create_server(("localhost", 6379), reuse_port=True)
-    client_socket, client_address = server_socket.accept() # wait for client
+    client_socket, client_address = server_socket.accept() 
 
-    # client_socket, client_address = server_socket.accept()
     print(f"client_socket: {client_socket}")
     print(f"client_address: {client_address}")
-    client_socket.sendall(b"+PONG\r\n")
+
+    while True:
+        data = client_socket.recv(1024)
+        if not data:
+            break
+        client_socket.sendall(b"+PONG\r\n")
 
 
 
